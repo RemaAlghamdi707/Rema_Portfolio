@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f8f7f4;
+  --color-ink: #151515;
+  --color-accent: #7955d9;
+  /* Darker accent for small text on the soft purple surface (WCAG AA). */
+  --color-accent-deep: #5b3bb5;
+  --color-accent-night: #3b2780;
+  --color-soft: #e9e3f5;
+  /* Long-form copy; muted is kept for secondary notes. */
+  --color-body: #333333;
+  /* #777777 is below 4.5:1 on the paper background, so secondary text uses this shade. */
+  --color-muted: #555555;
+  --color-line: #15151522;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+:root {
+  --font-body: var(--font-inter), var(--font-arabic), system-ui, sans-serif;
+  --font-heading: var(--font-space), var(--font-arabic), system-ui, sans-serif;
+  --header-height: 4.5rem;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* Latin runs inside Arabic pages use the same faces as English instead of a system fallback. */
+html[lang="ar"] {
+  --font-body: "Inter", var(--font-arabic), system-ui, sans-serif;
+  --font-heading: "Space Grotesk", var(--font-arabic), system-ui, sans-serif;
+}
+
+/* Letter-spacing breaks Arabic letter joining. */
+html[lang="ar"] * {
+  letter-spacing: normal !important;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--header-height);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14;
+  }
+
+  .section {
+    @apply py-14 sm:py-16 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+
+  html[lang="ar"] .eyebrow {
+    @apply text-[0.9375rem];
+  }
+
+  .display-xl {
+    font-size: clamp(2.55rem, 6.4vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+  }
+
+  .display-lg {
+    font-size: clamp(2.1rem, 4.6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+
+  html[lang="ar"] .display-xl {
+    line-height: 1.3;
+  }
+
+  html[lang="ar"] .display-lg {
+    line-height: 1.35;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border px-6 text-[0.9375rem] font-semibold transition-colors duration-300;
+  }
+
+  .btn-lg {
+    @apply min-h-14 px-7 text-base;
+  }
+
+  .btn-primary {
+    @apply border-accent-deep bg-accent-deep text-white hover:border-accent-night hover:bg-accent-night;
+  }
+
+  .btn-dark {
+    @apply border-ink bg-ink text-white hover:border-accent-deep hover:bg-accent-deep;
+  }
+
+  .btn-light {
+    @apply border-accent/40 bg-white text-ink hover:border-accent-deep hover:text-accent-deep;
+  }
+
+  .btn-ghost {
+    @apply border-ink/25 text-ink hover:border-ink;
+  }
+
+  .btn svg:last-of-type {
+    transition: translate 300ms var(--ease-soft);
+  }
+
+  .btn:hover svg:last-of-type {
+    translate: 0 -2px;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold transition-colors hover:text-accent-deep;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[0.8125rem] font-medium text-body;
+  }
+
+  .skill {
+    @apply flex min-h-12 items-center gap-3 rounded-xl bg-white px-3.5 py-2 font-medium;
+    transition:
+      translate 300ms var(--ease-soft),
+      box-shadow 300ms var(--ease-soft);
+  }
+
+  .skill:hover {
+    translate: 0 -2px;
+    box-shadow: 0 8px 18px -10px #3b278066;
+  }
+
+  .project-media > * {
+    transition: scale 700ms var(--ease-soft);
+  }
+
+  .project-card:hover .project-media > * {
+    scale: 1.035;
+  }
+}
+
+/* Load animations are pure CSS so content never waits on JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .line-mask > span {
+    display: block;
+    animation: line-up 800ms var(--ease-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .enter {
+    animation: enter 700ms var(--ease-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .page-enter {
+    animation: fade 450ms ease both;
+  }
+
+  .code-tilt {
+    transition: transform 900ms var(--ease-soft);
+  }
+
+  .code-drift {
+    animation:
+      code-float 6s ease-in-out infinite alternate,
+      code-turn 14s ease-in-out -7s infinite alternate;
+  }
+
+  .code-shadow {
+    animation: code-shadow 6s ease-in-out infinite alternate;
+  }
+
+  .code-layer {
+    animation: code-enter 1100ms var(--ease-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+}
+
+/* Hero sculpture: CSS 3D staging. Pointer variables are set by HeroSculpture. */
+.code-sculpture {
+  container-type: inline-size;
+}
+
+.code-stage {
+  perspective: 240cqw;
+}
+
+.code-tilt,
+.code-drift {
+  transform-style: preserve-3d;
+}
+
+.code-tilt {
+  transform: rotateX(calc(var(--pointer-y, 0) * -7deg)) rotateY(calc(var(--pointer-x, 0) * 10deg));
+}
+
+.code-layer {
+  transform: translateZ(var(--depth));
+}
+
+/* `translate` and `rotate` are separate properties, so the two animations compose. */
+@keyframes code-float {
+  from {
+    translate: 0 -2%;
+  }
+
+  to {
+    translate: 0 2%;
+  }
+}
+
+@keyframes code-turn {
+  from {
+    rotate: 0.12 1 0 -9deg;
+  }
+
+  to {
+    rotate: 0.12 1 0 9deg;
+  }
+}
+
+@keyframes code-shadow {
+  from {
+    scale: 0.92;
+    opacity: 0.7;
+  }
+
+  to {
+    scale: 1.04;
+  }
+}
+
+@keyframes code-enter {
+  from {
+    opacity: 0;
+    translate: 0 6%;
+    scale: 0.94;
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hero headline: sized to its column rather than the generic display scale. */
+.hero-title {
+  font-size: clamp(2.5rem, 11.5vw, 4.75rem);
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: clamp(3.5rem, 6vw, 5.75rem);
+  }
+}
+
+html[lang="ar"] .hero-title {
+  font-size: clamp(2.4rem, 10.5vw, 4.5rem);
+}
+
+@media (min-width: 1024px) {
+  html[lang="ar"] .hero-title {
+    font-size: clamp(3.25rem, 5.4vw, 5.25rem);
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Headline lines stack whether or not motion is enabled. */
+.line-mask,
+.line-mask > span {
+  display: block;
+}

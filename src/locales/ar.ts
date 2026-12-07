@@ -1,0 +1,76 @@
+import type { Dictionary } from "./en";
+
+const ar: Dictionary = {
+  meta: {
+    title: "ريما خالد الغامدي — مهندسة برمجيات",
+    description:
+      "معرض أعمال ريما خالد الغامدي، مهندسة برمجيات في مكة المكرمة بخبرة عملية في تطوير تطبيقات الويب المتكاملة.",
+  },
+  nav: {
+    label: "التنقل الرئيسي",
+    home: "الرئيسية",
+    about: "نبذة",
+    projects: "المشاريع",
+    experience: "الخبرات",
+    skills: "المهارات",
+    contact: "تواصل",
+    openMenu: "فتح القائمة",
+    closeMenu: "إغلاق القائمة",
+    skip: "انتقل إلى المحتوى",
+    switchLabel: "Switch to English",
+  },
+  hero: { explore: "استكشف أعمالي", cv: "تحميل السيرة الذاتية", scroll: "مرّر" },
+  about: { eyebrow: "نبذة عني", title: "أكثر من مجرد شيفرة.", languages: "اللغات", location: "المقر" },
+  projects: {
+    eyebrow: "المشاريع المختارة",
+    title: "أعمال مختارة.",
+    subtitle: "مجموعة من المشاريع البرمجية الأكاديمية والمهنية.",
+    view: "عرض دراسة الحالة",
+    cover: "غلاف المشروع",
+    featured: "مشروع مميز",
+    training: "مساهمات التدريب التعاوني",
+    trainingIntro: "أنظمة داخلية ساهمت فيها في مستشفى الملك عبد العزيز.",
+    contribution: "مساهمتي",
+  },
+  caseStudy: {
+    overview: "نظرة عامة",
+    features: "أبرز المزايا",
+    contribution: "مساهمتي",
+    technologies: "التقنيات",
+    gallery: "معرض المشروع",
+    links: "روابط المشروع",
+    next: "المشروع التالي",
+    back: "العودة إلى المشاريع",
+    period: "الفترة",
+    context: "سياق المشروع",
+  },
+  experience: {
+    eyebrow: "الخبرة المهنية",
+    title: "الخبرات.",
+    related: "الأنظمة المرتبطة بهذا التدريب",
+  },
+  skills: { eyebrow: "المهارات التقنية", title: "أدواتي التقنية." },
+  education: { eyebrow: "المسار الأكاديمي", title: "التعليم.", gpa: "المعدل التراكمي" },
+  certifications: {
+    eyebrow: "الشهادات والتقدير",
+    title: "تعلّم مستمر.",
+    certification: "شهادة دورة",
+    recognition: "شكر وتقدير",
+    view: "عرض الشهادة",
+  },
+  contact: {
+    eyebrow: "تواصل معي",
+    title: "لنبنِ شيئًا ذا قيمة.",
+    description: "منفتحة على الفرص المهنية والتعاون ومشاريع تطوير البرمجيات.",
+    email: "البريد الإلكتروني",
+    copy: "نسخ البريد",
+    copied: "تم نسخ البريد",
+    copyFailed: "تعذّر النسخ، يمكنك تحديد العنوان ونسخه.",
+    cv: "تحميل السيرة الذاتية",
+  },
+  footer: { backToTop: "العودة إلى الأعلى", rights: "جميع الحقوق محفوظة." },
+  media: { cover: "صورة الغلاف", screenshot: "لقطة شاشة", mobile: "نسخة الجوال", zoom: "تكبير", close: "إغلاق" },
+  common: { newTab: "(يفتح في تبويب جديد)" },
+};
+
+export default ar;
